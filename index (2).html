@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LevelUp - Alltags-Check für junge Leute</title>
+  
+  <!-- Tailwind CSS CDN for quick modern layout utility classes -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f5ff',
+              100: '#e1ebff',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            },
+            accent: {
+              500: '#8b5cf6',
+              600: '#7c3aed',
+            },
+            dark: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom premium background and scrollbars */
+    body {
+      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.08), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.08), transparent 40%),
+                  #0b0f19;
+      color: #f1f5f9;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    /* Custom Glassmorphism Card Style */
+    .glass-card {
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Selection transitions */
+    .option-card {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .option-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Active progress state */
+    .progress-bar {
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Custom Scrollbar for results list */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(30, 41, 59, 0.3);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.3);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.5);
+    }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body class="min-h-screen font-sans flex flex-col justify-between selection:bg-accent-500/30 selection:text-white">
+
+  <!-- TOP HEADER -->
+  <header class="w-full max-w-5xl mx-auto px-4 py-4 flex items-center justify-between border-b border-white/5">
+    <div class="flex items-center gap-2">
+      <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-brand-600 to-accent-600 flex items-center justify-center shadow-lg shadow-brand-500/20">
+        <i class="fa-solid fa-bolt text-lg text-white"></i>
+      </div>
+      <div>
+        <h1 class="font-display font-bold text-lg leading-none bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">LevelUp</h1>
+        <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Dein Life-Check</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <!-- Admin Toggle Button -->
+      <button onclick="toggleAdminPanel()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300 transition-all border border-white/5">
+        <i class="fa-solid fa-user-tie text-accent-500"></i>
+        <span>Berater-Bereich</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-grow w-full max-w-xl mx-auto px-4 py-8 flex flex-col justify-center">
+    
+    <!-- LANDING VIEW -->
+    <div id="landing-view" class="text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-xs font-semibold text-brand-500">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+        100% unabhängig, 0% Langeweile
+      </div>
+      
+      <div class="space-y-3">
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Level Up Your Cash:<br>
+          <span class="bg-gradient-to-r from-brand-500 via-accent-500 to-pink-500 bg-clip-text text-transparent">Clever sparen & Zinsen maximieren!</span>
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base max-w-md mx-auto">
+          Jeder junge Mensch möchte clever sparen und unnötige Kosten vermeiden. Finde in 2 Minuten heraus, wie du hunderte Euros sparst und wo du bei deinen Eltern noch kostenlos mitgeschützt bist!
+        </p>
+      </div>
+
+      <!-- Quick stats/benefits grid -->
+      <div class="grid grid-cols-3 gap-3 py-4 max-w-sm mx-auto">
+        <div class="glass-card p-3 rounded-xl text-center">
+          <div class="text-xl mb-1">⏱️</div>
+          <div class="text-xs font-bold text-white">2 Min.</div>
+          <div class="text-[10px] text-slate-400">Dauer</div>
+        </div>
+        <div class="glass-card p-3 rounded-xl text-center">
+          <div class="text-xl mb-1">💡</div>
+          <div class="text-xs font-bold text-white">Instant</div>
+          <div class="text-[10px] text-slate-400">Ergebnis</div>
+        </div>
+        <div class="glass-card p-3 rounded-xl text-center">
+          <div class="text-xl mb-1">🎁</div>
+          <div class="text-xs font-bold text-white">Free</div>
+          <div class="text-[10px] text-slate-400">Alltags-Tipps</div>
+        </div>
+      </div>
+
+      <div class="pt-2">
+        <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-brand-600 to-accent-600 hover:from-brand-500 hover:to-accent-500 text-white font-bold rounded-xl shadow-lg shadow-brand-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 mx-auto">
+          <span>Check jetzt starten</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <p class="text-[11px] text-slate-500 mt-3 flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-shield-halved"></i> Kein Spam. Daten werden vertraulich behandelt.
+        </p>
+      </div>
+    </div>
+
+    <!-- QUIZ VIEW (Interactive Step-by-Step) -->
+    <div id="quiz-view" class="hidden glass-card rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      <!-- Progress Bar and Indicator -->
+      <div class="mb-6 space-y-2">
+        <div class="flex justify-between items-center text-xs font-bold text-slate-400">
+          <span class="uppercase tracking-wider">Dein Life-Sicherheits-Check</span>
+          <span id="step-counter">Frage 1 von 5</span>
+        </div>
+        <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+          <div id="progress-bar" class="progress-bar h-full bg-gradient-to-r from-brand-500 to-accent-500 rounded-full" style="width: 20%"></div>
+        </div>
+      </div>
+
+      <!-- Single Question Container (Dynamic contents) -->
+      <div id="question-container" class="space-y-6 min-h-[250px]">
+        <!-- Dynamic content injected here by JavaScript -->
+      </div>
+
+      <!-- Navigation buttons -->
+      <div class="flex justify-between items-center mt-8 pt-4 border-t border-white/5">
+        <button id="prev-btn" onclick="prevStep()" class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300 transition-all border border-white/5 disabled:opacity-30 disabled:pointer-events-none">
+          <i class="fa-solid fa-chevron-left"></i>
+          <span>Zurück</span>
+        </button>
+        <button id="next-btn" onclick="nextStep()" class="flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-accent-600 hover:from-brand-500 hover:to-accent-500 text-xs font-bold text-white transition-all shadow-md shadow-brand-500/10">
+          <span>Weiter</span>
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- FAZIT / EVALUATION VIEW -->
+    <div id="fazit-view" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 text-center">
+        <div class="inline-flex h-14 w-14 rounded-full bg-emerald-500/10 border border-emerald-500/20 items-center justify-center text-emerald-500 text-2xl mx-auto animate-bounce">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        
+        <div class="space-y-2">
+          <span class="text-xs font-bold text-accent-500 uppercase tracking-widest">Auswertung abgeschlossen!</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Dein persönlicher Alltags-Typ:</h3>
+          <div id="avatar-container" class="py-2">
+            <!-- Dynamic Avatar Name and Badge -->
+          </div>
+        </div>
+
+        <p id="verdict-desc" class="text-slate-300 text-sm leading-relaxed max-w-md mx-auto">
+          <!-- Dynamic Description based on answers -->
+        </p>
+
+        <!-- Recommended Protections/Backup lists (No forbidden word used!) -->
+        <div class="text-left space-y-3 bg-white/5 p-4 rounded-xl border border-white/5">
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+            Hier lohnt sich ein genauerer Blick für dich:
+          </h4>
+          <ul id="recommendation-list" class="space-y-2 text-xs text-slate-300">
+            <!-- Dynamic list of recommendations -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- APPOINTMENT CALENDAR CARD (Integrated in the flow) -->
+      <div id="booking-section" class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 border border-brand-500/30">
+        <div class="space-y-2 text-center">
+          <div class="inline-flex px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-[10px] font-bold text-brand-500 uppercase tracking-wider">
+            Exklusives Angebot für dich
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Dein digitaler Alltags-Check ☕</h3>
+          <p class="text-slate-400 text-xs sm:text-sm">
+            Finde heraus, was dich aktuell über deine Eltern schützt und wo du sparen kannst. Völlig entspannt in 15 Minuten per Videocall oder Telefon – natürlich komplett unverbindlich und kostenfrei.
+          </p>
+        </div>
+
+        <form id="appointment-form" onsubmit="submitAppointment(event)" class="space-y-4">
+          <!-- Date and Time Grid Selector -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Datum wählen</label>
+              <div class="relative">
+                <input type="date" id="book-date" required class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500 transition-colors">
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Uhrzeit wählen</label>
+              <select id="book-time" required class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500 transition-colors">
+                <option value="">Bitte wählen...</option>
+                <option value="09:00 Uhr">09:00 Uhr</option>
+                <option value="11:00 Uhr">11:00 Uhr</option>
+                <option value="14:00 Uhr">14:00 Uhr</option>
+                <option value="16:00 Uhr">16:00 Uhr</option>
+                <option value="18:00 Uhr">18:00 Uhr</option>
+                <option value="19:30 Uhr">19:30 Uhr (Afterwork)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Contact Fields -->
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Dein Name</label>
+              <input type="text" id="book-name" required placeholder="z. B. Max oder Sophia" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-colors">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">E-Mail</label>
+                <input type="email" id="book-email" required placeholder="name@domain.de" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-colors">
+              </div>
+              <div class="space-y-1">
+                <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Instagram Name (optional)</label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-2.5 text-slate-500 text-xs">@</span>
+                  <input type="text" id="book-instagram" placeholder="dein_handle" class="w-full bg-slate-900 border border-white/10 rounded-xl pl-8 pr-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-colors">
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Telefon / WhatsApp (für Erinnerung)</label>
+              <input type="tel" id="book-phone" placeholder="z. B. 0176 12345678" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-colors">
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 mt-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-bold rounded-xl shadow-lg shadow-emerald-500/20 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span>Termin jetzt buchen</span>
+          </button>
+          <p class="text-[10px] text-slate-500 text-center mt-2">
+            Mit deiner Buchung stimmst du zu, dass wir dich zur Bestätigung kontaktieren dürfen. Deine Daten sind sicher.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- BOOKING SUCCESS SCREEN -->
+    <div id="success-view" class="hidden glass-card rounded-2xl p-8 shadow-2xl text-center space-y-6">
+      <div class="w-20 h-20 bg-emerald-500/10 border-2 border-emerald-500 rounded-full flex items-center justify-center text-emerald-500 text-4xl mx-auto animate-pulse">
+        <i class="fa-solid fa-champagne-glasses"></i>
+      </div>
+      
+      <div class="space-y-2">
+        <span class="text-xs font-extrabold text-emerald-400 uppercase tracking-widest">Du bist dabei!</span>
+        <h3 class="font-display text-3xl font-extrabold text-white">Check gebucht! 🚀</h3>
+        <p class="text-slate-300 text-sm max-w-md mx-auto">
+          Perfekt, <span id="user-display-name" class="font-bold text-white"></span>! Wir haben deinen Alltags-Check reserviert. Ein kurzes, entspanntes Gespräch, das dich wirklich weiterbringt.
+        </p>
+      </div>
+
+      <div class="bg-white/5 rounded-xl p-4 border border-white/5 text-left max-w-xs mx-auto space-y-2.5 text-xs">
+        <div class="flex items-center gap-2.5 text-slate-300">
+          <i class="fa-solid fa-calendar-day text-brand-500"></i>
+          <div>
+            <p class="text-[10px] text-slate-500 uppercase leading-none">Datum</p>
+            <p class="font-bold text-white" id="summary-date"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 text-slate-300">
+          <i class="fa-solid fa-clock text-accent-500"></i>
+          <div>
+            <p class="text-[10px] text-slate-500 uppercase leading-none">Uhrzeit</p>
+            <p class="font-bold text-white" id="summary-time"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 text-slate-300">
+          <i class="fa-solid fa-user text-pink-500"></i>
+          <div>
+            <p class="text-[10px] text-slate-500 uppercase leading-none">Ansprechpartner</p>
+            <p class="font-bold text-white">Thanos (Dein Berater)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-2">
+        <p class="text-xs text-slate-400">
+          Du erhältst in Kürze eine Bestätigung von uns per WhatsApp, Instagram oder E-Mail. Leg schon mal deine Füße hoch!
+        </p>
+        <button onclick="resetApp()" class="px-5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-400 transition-colors">
+          Nochmal starten
+        </button>
+      </div>
+    </div>
+
+    <!-- ADMIN / CONSULTANT PANEL (Hidden by default) -->
+    <div id="admin-panel" class="hidden glass-card rounded-2xl p-6 sm:p-8 shadow-2xl border border-accent-500/20 mt-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="h-9 w-9 rounded-lg bg-accent-500/20 flex items-center justify-center text-accent-500">
+            <i class="fa-solid fa-lock-open text-sm"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-lg font-bold text-white">Berater-Dashboard</h3>
+            <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Exklusiv für Thanos</p>
+          </div>
+        </div>
+        <button onclick="toggleAdminPanel()" class="h-8 w-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Quick stats for Thanos -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-slate-900 p-3.5 rounded-xl border border-white/5 text-center">
+          <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Leads Gesamt</p>
+          <p class="text-2xl font-extrabold text-white mt-1" id="stat-leads">0</p>
+        </div>
+        <div class="bg-slate-900 p-3.5 rounded-xl border border-white/5 text-center">
+          <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Alltags-Schützer</p>
+          <p class="text-2xl font-extrabold text-brand-500 mt-1" id="stat-alltag">0</p>
+        </div>
+        <div class="bg-slate-900 p-3.5 rounded-xl border border-white/5 text-center">
+          <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Finanz-Strategen</p>
+          <p class="text-2xl font-extrabold text-accent-500 mt-1" id="stat-income">0</p>
+        </div>
+        <div class="bg-slate-900 p-3.5 rounded-xl border border-white/5 text-center">
+          <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Weltenbummler & Pioniere</p>
+          <p class="text-2xl font-extrabold text-pink-500 mt-1" id="stat-travel">0</p>
+        </div>
+      </div>
+
+      <!-- TAB SYSTEM FOR DASHBOARD -->
+      <div class="flex border-b border-white/10">
+        <button id="tab-leads-btn" onclick="switchAdminTab('leads')" class="px-4 py-2 border-b-2 border-accent-500 text-xs font-bold text-white">
+          <i class="fa-solid fa-list-check mr-1.5"></i>Eingegangene Leads
+        </button>
+        <button id="tab-toolkit-btn" onclick="switchAdminTab('toolkit')" class="px-4 py-2 border-b-2 border-transparent text-xs font-semibold text-slate-400 hover:text-white">
+          <i class="fa-solid fa-share-nodes mr-1.5"></i>Instagram Promo Tool
+        </button>
+        <button id="tab-guide-btn" onclick="switchAdminTab('guide')" class="px-4 py-2 border-b-2 border-transparent text-xs font-semibold text-slate-400 hover:text-white">
+          <i class="fa-solid fa-graduation-cap mr-1.5"></i>Gesprächs-Leitfaden
+        </button>
+      </div>
+
+      <!-- TAB CONTENT: LEADS LIST -->
+      <div id="tab-content-leads" class="space-y-4">
+        <div class="flex justify-between items-center">
+          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Ergebnisse deines Instagram-Checkers</h4>
+          <div class="flex gap-2">
+            <button onclick="downloadCSV()" class="px-2.5 py-1.5 bg-white/5 hover:bg-white/10 text-[10px] font-semibold text-slate-300 rounded-lg border border-white/5 flex items-center gap-1 transition-all">
+              <i class="fa-solid fa-file-csv"></i> CSV-Export
+            </button>
+            <button onclick="clearAllLeads()" class="px-2.5 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-[10px] font-semibold text-red-400 rounded-lg border border-red-500/20 flex items-center gap-1 transition-all">
+              <i class="fa-solid fa-trash-can"></i> Zurücksetzen
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable Leads Container -->
+        <div class="space-y-3 max-h-[300px] overflow-y-auto pr-1" id="leads-container">
+          <!-- Leads injected here -->
+          <div class="text-center py-8 text-slate-500 text-xs space-y-1.5" id="no-leads-placeholder">
+            <i class="fa-regular fa-folder-open text-2xl text-slate-600 block mb-1"></i>
+            <p>Noch keine Einträge vorhanden.</p>
+            <p class="text-[10px] text-slate-600">Teile den Link zur App in deinen Instagram Stories, um Antworten zu sammeln!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB CONTENT: INSTAGRAM PROMO TOOL & QR CODE -->
+      <div id="tab-content-toolkit" class="hidden space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- QR Code Generator -->
+          <div class="bg-gradient-to-br from-slate-900 to-slate-950 p-5 rounded-2xl border border-emerald-500/20 space-y-4 relative overflow-hidden shadow-xl">
+            <div class="absolute -right-12 -top-12 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl"></div>
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-qrcode text-emerald-400"></i>
+              QR-Code: Mein Finanz-Interview
+            </h4>
+            <p class="text-[10px] text-slate-400 leading-relaxed">
+              Erzeuge einen wunderschön aufbereiteten QR-Code für dein persönliches **Finanz-Interview**. Teile diesen in deinen Stories oder packe ihn als Link in deine Instagram-Bio!
+            </p>
+            <div class="space-y-2">
+              <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest">Ziel-URL (Dein Finanz-Interview Link)</label>
+              <div class="flex gap-2">
+                <input type="url" id="qr-url-input" value="about:invalid#zPythonSafez" placeholder="https://..." class="flex-grow bg-slate-950 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500 transition-colors">
+                <button onclick="generateQRCode()" class="px-3 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-xs font-bold text-white rounded-lg transition-all shadow-md shadow-emerald-500/15">
+                  Generieren
+                </button>
+              </div>
+            </div>
+            
+            <div class="flex flex-col items-center justify-center p-4 bg-emerald-950/20 rounded-xl border border-emerald-500/10">
+              <div id="qr-code-img-container" class="bg-white p-2.5 rounded-xl inline-block shadow-lg border border-white/20">
+                <!-- Fallback or active QR code -->
+                <img id="qr-image" src="about:invalid#zPythonSafez" alt="QR Code" class="w-[130px] h-[130px]">
+              </div>
+              <p class="text-[9px] text-emerald-400 font-semibold mt-2.5">✨ Bereit für Instagram Stories</p>
+              <p class="text-[8px] text-slate-500 mt-1">Zum Abspeichern: QR-Code gedrückt halten oder Screenshot machen.</p>
+            </div>
+          </div>
+
+          <!-- Promo Templates for Thanos -->
+          <div class="space-y-4">
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-bullhorn text-accent-500"></i>
+              Instagram Story & Post Vorlagen
+            </h4>
+
+            <div class="space-y-3">
+              <div class="p-3 bg-slate-900 rounded-lg border border-white/5 relative group">
+                <span class="absolute top-2 right-2 text-[9px] font-bold text-accent-500 bg-accent-500/10 px-1.5 py-0.5 rounded">Story Hook</span>
+                <p class="text-[11px] font-bold text-slate-300">📱 Story Idee: "Missgeschick des Tages"</p>
+                <p class="text-[10px] text-slate-400 mt-1 italic">
+                  "Kaffee übers brandneue MacBook vom Kumpel geschüttet... ☕💻 Totaler Ruin oder entspannt zurücklehnen? Wer zahlt das jetzt eigentlich? Finde heraus, wie gut du im Alltag geschützt bist ohne nervige Fachbegriffe. Klick den Link in der Bio! 👇"
+                </p>
+                <button onclick="copyToClipboard(this, 'Kaffee übers brandneue MacBook vom Kumpel geschüttet... ☕💻 Totaler Ruin oder entspannt zurücklehnen? Wer zahlt das jetzt eigentlich? Finde heraus, wie gut du im Alltag geschützt bist ohne nervige Fachbegriffe. Klick den Link in der Bio! 👇')" class="mt-2 text-[9px] text-brand-400 hover:text-brand-300 font-bold flex items-center gap-1">
+                  <i class="fa-regular fa-copy"></i> Text kopieren
+                </button>
+              </div>
+
+              <div class="p-3 bg-slate-900 rounded-lg border border-white/5 relative group">
+                <span class="absolute top-2 right-2 text-[9px] font-bold text-brand-500 bg-brand-500/10 px-1.5 py-0.5 rounded">Feed Post</span>
+                <p class="text-[11px] font-bold text-slate-300">✏️ Caption für deinen Feed oder Reels:</p>
+                <p class="text-[10px] text-slate-400 mt-1 italic">
+                  "Erste eigene Bude? Weltreise geplant? Oder einfach nur das teure Smartphone in der Hand? 📲 Das Leben passiert, wenn wir Pläne machen. Aber hey, absolut niemand hat Lust auf komplizierte Verträge und Beamtendeutsch. Mach jetzt den 2-Minuten Life-Check und erfahre deinen Alltags-Schutz-Typ. Ohne langes Suchen, direkt aufs Handy. Link in meiner Bio! Let's level up! 🚀"
+                </p>
+                <button onclick="copyToClipboard(this, 'Erste eigene Bude? Weltreise geplant? Oder einfach nur das teure Smartphone in der Hand? 📲 Das Leben passiert, wenn wir Pläne machen. Aber hey, absolut niemand hat Lust auf komplizierte Verträge und Beamtendeutsch. Mach jetzt den 2-Minuten Life-Check und erfahre deinen Alltags-Schutz-Typ. Ohne langes Suchen, direkt aufs Handy. Link in meiner Bio! Let\'s level up! 🚀')" class="mt-2 text-[9px] text-brand-400 hover:text-brand-300 font-bold flex items-center gap-1">
+                  <i class="fa-regular fa-copy"></i> Text kopieren
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB CONTENT: GESPRÄCHS-LEITFADEN -->
+      <div id="tab-content-guide" class="hidden space-y-4">
+        <h4 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+          <i class="fa-solid fa-comments text-brand-500"></i>
+          Der perfekte Übergang zum Termin (Ohne "Versicherung"!)
+        </h4>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Nutze die Ergebnisse des Life-Checks direkt als Gesprächseinstieg im persönlichen Kennenlernen (15-Minuten Quick-Check). Hier sind praxiserprobte Gesprächs-Opener je nach ermitteltem Typ:
+        </p>
+
+        <div class="space-y-3 pt-1 text-xs">
+          <div class="p-3 bg-slate-900 rounded-lg border-l-4 border-brand-500">
+            <span class="font-bold text-slate-200">Typ: 🎒 Alltags-Stratege (Haftpflicht/Hausratbedarf)</span>
+            <p class="text-slate-400 text-[11px] mt-1">
+              "Hi [Name], danke für deinen Check! Du hast angegeben, dass dir kaputtes Equipment im Alltag Bauchschmerzen macht. Lass uns kurz gucken, ob du bei deinen Eltern noch kostenlos mitgeschützt bist oder wie du das für unter 5€ im Monat komplett absicherst, damit du beruhigt Kaffee trinken kannst..."
+            </p>
+          </div>
+
+          <div class="p-3 bg-slate-900 rounded-lg border-l-4 border-accent-500">
+            <span class="font-bold text-slate-200">Typ: 💼 Einkommens-Sicherer (Berufsunfähigkeitsbedarf)</span>
+            <p class="text-slate-400 text-[11px] mt-1">
+              "Hi [Name], starker Check! Du hast richtig erkannt, dass das wichtigste Gut dein monatlicher Verdienst ist. Da du noch in der Ausbildung/Studium bist, können wir dir ein absolut geniales 'Sicherheitsnetz' für die Zukunft spannen – zu extremen Azubi-Sonderkonditionen. Wir schauen einfach mal unverbindlich drüber..."
+            </p>
+          </div>
+
+          <div class="p-3 bg-slate-900 rounded-lg border-l-4 border-pink-500">
+            <span class="font-bold text-slate-200">Typ: ✈️ Weltenbummler (Auslandsgesundheitsschutz)</span>
+            <p class="text-slate-400 text-[11px] mt-1">
+              "Hi [Name], coole Reisepläne! Im Ausland krank werden will niemand – die Kosten dort fressen dich sonst auf. Schon für ein paar Euro pro Jahr hast du den Kopf im Urlaub komplett frei. Lass uns kurz checken, ob deine Kreditkarte oder die Eltern da schon was abdecken..."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full max-w-5xl mx-auto px-4 py-6 border-t border-white/5 mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+    <div class="flex items-center gap-2">
+      <span class="font-bold text-slate-400">LevelUp</span>
+      <span>© 2025 – Unabhängige Alltags-Sicherung</span>
+    </div>
+    <div class="flex gap-4">
+      <span class="hover:text-slate-300 cursor-pointer">Datenschutz</span>
+      <span class="hover:text-slate-300 cursor-pointer">Impressum</span>
+      <span class="text-accent-500 font-semibold flex items-center gap-1">
+        <i class="fa-solid fa-mug-hot"></i> Von Azubis für junge Leute
+      </span>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT FOR DYNAMIC FUNCTIONALITY -->
+  <script>
+    // In-memory data store for submissions
+    let leads = [];
+
+    // Load existing leads from localStorage if available
+    try {
+      const stored = localStorage.getItem('levelup_leads');
+      if (stored) {
+        leads = JSON.parse(stored);
+      }
+    } catch(e) {
+      console.warn("localStorage is not available or blocked", e);
+    }
+
+    // Sample data for Thanos when list is empty, clearly labeled
+    const sampleLeads = [
+      {
+        id: 1,
+        name: "Jessica Meier",
+        email: "jessica.m@web.de",
+        phone: "0172 9876543",
+        instagram: "jessi_travels",
+        date: "2025-06-15",
+        time: "14:00 Uhr",
+        type: "Weltenbummler ✈️",
+        answers: {
+          1: "Option C - Staats-Bonus mitnehmen",
+          2: "Option A - Zinsschraube drehen!",
+          3: "Option B - Über Eltern versichert",
+          4: "Option B - Brauche Ersatzeinkommen",
+          5: "Option A - Keinen Plan bei Eltern"
+        },
+        timestamp: "Heute, 10:24"
+      },
+      {
+        id: 2,
+        name: "Lukas Becker",
+        email: "luki99@gmail.com",
+        phone: "0151 55566677",
+        instagram: "luki_b",
+        date: "2025-06-16",
+        time: "18:00 Uhr",
+        type: "Alltags-Stratege 🎒",
+        answers: {
+          1: "Option B - Verschenke das Geld",
+          2: "Option C - Geldanlage zu kompliziert",
+          3: "Option A - Will nicht auf Schaden sitzenbleiben",
+          4: "Option C - Keine Gedanken gemacht",
+          5: "Option B - Glaube einiges aber unsicher"
+        },
+        timestamp: "Gestern, 17:45"
+      }
+    ];
+
+    // Merge sample data with real leads for visualization, keeping the real leads priority
+    function getActiveLeadsList() {
+      if (leads.length === 0) {
+        return sampleLeads.map(l => ({ ...l, isSample: true }));
+      }
+      return leads.map(l => ({ ...l, isSample: false }));
+    }
+
+    // Questionnaire Structure (Entirely free of the word "Versicherung" or related forbidden words)
+    const questions = [
+      {
+        id: 1,
+        title: "🎁 Geld vom Staat",
+        question: "Kriegst du schon deinen Anspruch auf bis zu 540€ pro Jahr vom Staat? Nutzt du das bereits voll aus, um clever zu sparen?",
+        options: [
+          {
+            key: "A",
+            text: "Ja, ich nutze das volle Staatsgeld bereits für mein Sparen.",
+            type: "risk_high"
+          },
+          {
+            key: "B",
+            text: "Keine Ahnung, ob ich Anspruch darauf habe. Ich verschenke das Geld vom Staat wahrscheinlich aktuell.",
+            type: "income"
+          },
+          {
+            key: "C",
+            text: "Ich würde meinen Anspruch auf den Staats-Bonus super gerne prüfen lassen und mitnehmen!",
+            type: "income"
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "⚙️ Die Zinsschraube",
+        question: "Willst du mehr aus deinem Geld machen und deine Zinsen maximieren mithilfe der Zinsschraube?",
+        options: [
+          {
+            key: "A",
+            text: "Ja, absolut! Lass uns meine Zinsschraube gemeinsam drehen, sodass ich das Maximale aus meinem Geld herausholen kann.",
+            type: "income"
+          },
+          {
+            key: "B",
+            text: "Nein, mein Geld liegt gut auf dem Girokonto / Sparbuch, auch wenn es dort keine Zinsen bringt.",
+            type: "risk_high"
+          },
+          {
+            key: "C",
+            text: "Zinsen maximieren klingt genial, ist mir aber aktuell noch viel zu kompliziert.",
+            type: "income"
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "🚗 Kfz-Schutz & Unfall",
+        question: "Stuft dich dein Kfz-Schutz nach einem Unfall im Beitrag hoch? Wenn ja, willst du das in Zukunft vermeiden?",
+        options: [
+          {
+            key: "A",
+            text: "Ja, absolut! Ich will Beitragssteigerungen nach einem Missgeschick unbedingt vermeiden.",
+            type: "alltag"
+          },
+          {
+            key: "B",
+            text: "Nein, mein aktueller Schutz fängt das ab (oder das Auto läuft entspannt über meine Eltern).",
+            type: "risk_high"
+          },
+          {
+            key: "C",
+            text: "Ich habe kein eigenes Auto und bin nur mit Öffis, Fahrrad oder Board unterwegs.",
+            type: "alltag"
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "💼 Deine Arbeitskraft",
+        question: "Dein wertvollster Hebel für finanzielle Freiheit ist dein zukünftiges Einkommen. Was passiert, wenn du wegen Krankheit oder Unfall länger nicht arbeiten kannst?",
+        options: [
+          {
+            key: "A",
+            text: "Ich brauche ein finanzielles Sicherheitsnetz, um meine Miete und meinen Lifestyle unabhängig weiterzuzahlen.",
+            type: "income"
+          },
+          {
+            key: "B",
+            text: "Meine Eltern würden einspringen und alle meine laufenden Kosten übernehmen.",
+            type: "risk_high"
+          },
+          {
+            key: "C",
+            text: "Darüber habe ich mir noch überhaupt keine Gedanken gemacht.",
+            type: "income"
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "🎯 Eltern-Schutzschild & Sparpotenzial",
+        question: "Weißt du genau, wie lange du noch über die Verträge deiner Eltern kostenlos mitgeschützt bist und wo du dein eigenes Geld sparen kannst?",
+        options: [
+          {
+            key: "A",
+            text: "Keine Ahnung! Das würde ich gerne kostenlos prüfen lassen, um kein Geld zu verschenken.",
+            type: "income"
+          },
+          {
+            key: "B",
+            text: "Ich denke, ich bin ganz gut abgesichert, kenne aber die Details nicht.",
+            type: "alltag"
+          },
+          {
+            key: "C",
+            text: "Ja, ich kenne alle meine Absicherungen ganz genau.",
+            type: "risk_high"
+          }
+        ]
+      }
+    ];
+
+    let currentStep = 0;
+    let answers = {};
+
+    // START THE QUIZ FLOW
+    function startQuiz() {
+      document.getElementById('landing-view').classList.add('hidden');
+      document.getElementById('quiz-view').classList.remove('hidden');
+      currentStep = 0;
+      answers = {};
+      renderQuestion();
+    }
+
+    // RENDER CURRENT QUESTION
+    function renderQuestion() {
+      const q = questions[currentStep];
+      const stepCounter = document.getElementById('step-counter');
+      const progressBar = document.getElementById('progress-bar');
+      const container = document.getElementById('question-container');
+
+      // Update counters and bar
+      stepCounter.innerText = `Frage ${currentStep + 1} von ${questions.length}`;
+      const progressPercent = ((currentStep + 1) / questions.length) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+
+      // Build options HTML safely
+      let optionsHTML = '';
+      q.options.forEach((opt, idx) => {
+        const isSelected = answers[q.id] === opt.key;
+        optionsHTML += `
+          <div onclick="selectOption('${q.id}', '${opt.key}')" 
+               class="option-card p-4 rounded-xl cursor-pointer border flex items-start gap-3.5 transition-all
+               ${isSelected 
+                 ? 'bg-gradient-to-r from-brand-600/30 to-accent-600/30 border-brand-500 ring-2 ring-brand-500/20' 
+                 : 'bg-slate-900/60 border-white/10 hover:border-white/20'}">
+            <div class="h-6 w-6 rounded-full flex items-center justify-center border mt-0.5 transition-all
+                 ${isSelected 
+                   ? 'bg-gradient-to-tr from-brand-500 to-accent-500 border-transparent text-white' 
+                   : 'border-white/20 text-transparent'}">
+              <i class="fa-solid fa-check text-[10px]"></i>
+            </div>
+            <div class="flex-grow">
+              <span class="block text-slate-300 text-xs sm:text-sm font-medium leading-relaxed">${opt.text}</span>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="space-y-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-500">${q.title}</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-snug">${q.question}</h3>
+        </div>
+        <div class="space-y-3 pt-2">
+          ${optionsHTML}
+        </div>
+      `;
+
+      // Control Back button state
+      document.getElementById('prev-btn').disabled = currentStep === 0;
+
+      // Update Next button text if last step
+      const nextBtn = document.getElementById('next-btn');
+      if (currentStep === questions.length - 1) {
+        nextBtn.innerHTML = `<span>Auswertung erstellen</span> <i class="fa-solid fa-wand-magic-sparkles text-accent-400"></i>`;
+      } else {
+        nextBtn.innerHTML = `<span>Weiter</span> <i class="fa-solid fa-chevron-right"></i>`;
+      }
+    }
+
+    // CHOOSE AN OPTION
+    function selectOption(qId, optKey) {
+      answers[qId] = optKey;
+      renderQuestion();
+
+      // Small delay for natural feel before moving to next step
+      setTimeout(() => {
+        nextStep();
+      }, 350);
+    }
+
+    // NEXT STEP
+    function nextStep() {
+      // Check if current question has an answer
+      const q = questions[currentStep];
+      if (!answers[q.id]) {
+        // Just flash a little reminder style instead of blocker
+        return;
+      }
+
+      if (currentStep < questions.length - 1) {
+        currentStep++;
+        renderQuestion();
+      } else {
+        // Proceed to evaluation
+        calculateResult();
+      }
+    }
+
+    // PREVIOUS STEP
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        renderQuestion();
+      }
+    }
+
+    // CALCULATE PERSONAL VERDICT
+    function calculateResult() {
+      document.getElementById('quiz-view').classList.add('hidden');
+      document.getElementById('fazit-view').classList.remove('hidden');
+
+      // Tally categories
+      let counts = { alltag: 0, travel: 0, income: 0, risk_high: 0 };
+      
+      questions.forEach(q => {
+        const chosenKey = answers[q.id];
+        const opt = q.options.find(o => o.key === chosenKey);
+        if (opt && opt.type) {
+          counts[opt.type] = (counts[opt.type] || 0) + 1;
+        }
+      });
+
+      let typeName = "";
+      let emoji = "";
+      let description = "";
+      let recommendations = [];
+      let badgeColor = "";
+
+      // Logic to determine modern avatar type based on Zukunft & finanzielle Freiheit
+      if (counts.income >= counts.alltag && counts.income >= counts.risk_high) {
+        typeName = "Der Finanz-Stratege";
+        emoji = "📈";
+        badgeColor = "from-emerald-500/20 to-teal-500/20 text-emerald-400 border-emerald-500/30";
+        description = "Du bist voll auf finanzielle Freiheit und intelligenten Vermögensaufbau fokussiert! Du hast erkannt, wie mächtig die Zinsschraube ist, wenn man sie frühzeitig dreht. Dein wertvollster Hebel ist dein Einkommen – bricht das weg, steht auch dein Vermögensaufbau still. Lass uns dein Fundament sichern, damit dein Geld ungestört für dich arbeiten kann.";
+        recommendations = [
+          "🎁 <strong>540€ Staats-Bonus aktivieren:</strong> Nutze das brandneue Gesetz und lass dir bis zu 540€ pro Jahr geschenktes Geld vom Staat für dein cleveres Sparen schenken!",
+          "⚙️ <strong>Zinsschrauben-Tuning:</strong> Smarte Wege, um dein Erspartes maximal gewinnbringend und zinsstark anzulegen, statt es auf dem Sparbuch an die Inflation zu verlieren.",
+          "💼 <strong>Einkommens-Airbag:</strong> Das absolute Fundament deiner finanziellen Freiheit. Er schützt deinen Lebensstandard, falls du mal länger nicht arbeiten kannst."
+        ];
+      } else if (counts.alltag >= counts.income && counts.alltag >= counts.risk_high) {
+        typeName = "Der Alltags-Sicherer";
+        emoji = "🛡️";
+        badgeColor = "from-brand-500/20 to-blue-500/20 text-brand-400 border-brand-500/30";
+        description = "Du baust dir Schritt für Schritt dein eigenes Leben auf und willst böse finanzielle Überraschungen im Alltag vermeiden. Ein blödes Unfall mit dem Auto oder eine blockierte Mietkaution bei der ersten eigenen Bude sollen deinen finanziellen Aufstieg nicht bremsen. Du hältst dein Geld lieber beisammen!";
+        recommendations = [
+          "🚗 <strong>Kfz-Beitragsgarantie:</strong> Sorge dafür, dass ein kleiner Parkrempler oder Unfall dich nicht jahrelang hunderte Euro an höheren Beiträgen kostet.",
+          "🔑 <strong>Mietkautions-Bypass:</strong> Nutze smarte Lösungen, damit dein Erspartes nicht jahrelang zinslos beim Vermieter blockiert wird, sondern für dich arbeiten kann.",
+          "🧸 <strong>Alltags-Schadens-Shield:</strong> Schutz vor Missgeschicken, die du unabsichtlich anderen zufügst, damit dein Erspartes sicher geschützt bleibt."
+        ];
+      } else {
+        typeName = "Der Zukunfts-Pionier";
+        emoji = "🚀";
+        badgeColor = "from-accent-500/20 to-purple-500/20 text-accent-400 border-accent-500/30";
+        description = "Du schätzt deine Unabhängigkeit über alles und willst die volle Kontrolle über deine Zukunft haben! Du verlässt dich ungern auf Zufälle oder das Sicherheitsnetz deiner Eltern. Für dich geht es darum, die eigene Existenz solide zu untermauern und gleichzeitig alle Hebel für finanzielle Freiheit in Bewegung zu setzen.";
+        recommendations = [
+          "⚡ <strong>Existenz-Backup:</strong> Sichert deine Arbeitskraft ab der ersten Sekunde ab – zu extrem günstigen Einstiegskonditionen für Azubis & Studenten.",
+          "💰 <strong>Zins-Booster:</strong> Richte dein Geld konsequent auf Zinsgewinne und moderne Anlageoptionen aus, statt es einfach liegenzulassen.",
+          "📋 <strong>Vertrags-Check:</strong> Ein professioneller Blick auf deine aktuellen Verträge, um unnötige Kosten zu streichen und Sparpotenziale freizusetzen."
+        ];
+      }
+
+      // Render Avatar Badge
+      document.getElementById('avatar-container').innerHTML = `
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r ${badgeColor} border text-sm sm:text-base font-extrabold font-display">
+          <span>${emoji}</span>
+          <span>${typeName}</span>
+        </div>
+      `;
+
+      // Render Description and list
+      document.getElementById('verdict-desc').innerText = description;
+      
+      let recsHTML = '';
+      recommendations.forEach(rec => {
+        recsHTML += `
+          <li class="flex items-start gap-2 bg-slate-950/40 p-2.5 rounded-lg border border-white/5">
+            <span class="text-emerald-400 mt-0.5"><i class="fa-solid fa-check-double"></i></span>
+            <span>${rec}</span>
+          </li>
+        `;
+      });
+      document.getElementById('recommendation-list').innerHTML = recsHTML;
+
+      // Auto scroll booking card into view slightly to drive conversion
+      setTimeout(() => {
+        document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+      }, 500);
+    }
+
+    // SUBMIT APPOINTMENT FORM
+    function submitAppointment(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('book-name').value;
+      const email = document.getElementById('book-email').value;
+      const instagram = document.getElementById('book-instagram').value;
+      const phone = document.getElementById('book-phone').value;
+      const date = document.getElementById('book-date').value;
+      const time = document.getElementById('book-time').value;
+
+      // Extract current calculated Alltags-Typ
+      const badgeText = document.querySelector('#avatar-container span:last-child')?.innerText || "Alltags-Stratege";
+
+      // Formulate answers array summary
+      let answersSummary = {};
+      questions.forEach(q => {
+        const key = answers[q.id];
+        const opt = q.options.find(o => o.key === key);
+        answersSummary[q.id] = `Option ${key} - ${opt ? opt.text.substring(0, 30) : ""}...`;
+      });
+
+      // Construct a new lead object
+      const newLead = {
+        id: Date.now(),
+        name: name,
+        email: email,
+        phone: phone,
+        instagram: instagram ? instagram.replace('@', '') : '',
+        date: date,
+        time: time,
+        type: badgeText,
+        answers: answersSummary,
+        timestamp: new Date().toLocaleString('de-DE', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })
+      };
+
+      // Push to leads array
+      leads.unshift(newLead);
+
+      // Save to localStorage (best effort)
+      try {
+        localStorage.setItem('levelup_leads', JSON.stringify(leads));
+      } catch (e) {
+        console.warn("Could not save lead to localStorage", e);
+      }
+
+      // Display Success Screen
+      document.getElementById('fazit-view').classList.add('hidden');
+      document.getElementById('success-view').classList.remove('hidden');
+
+      // Populate summary fields
+      document.getElementById('user-display-name').innerText = name;
+      document.getElementById('summary-date').innerText = formatDateString(date);
+      document.getElementById('summary-time').innerText = time;
+
+      // Refresh admin view
+      renderLeadsList();
+    }
+
+    // RE-START APP AFTER SUCCESS
+    function resetApp() {
+      document.getElementById('success-view').classList.add('hidden');
+      document.getElementById('landing-view').classList.remove('hidden');
+      currentStep = 0;
+      answers = {};
+    }
+
+    // FORMAT DATE STRINGS TO GERMAN FORMAT (DD.MM.YYYY)
+    function formatDateString(rawDate) {
+      if (!rawDate) return "";
+      const parts = rawDate.split('-');
+      if (parts.length === 3) {
+        return `${parts[2]}.${parts[1]}.${parts[0]}`;
+      }
+      return rawDate;
+    }
+
+    // TOGGLE ADMIN/CONSULTANT PANEL
+    function toggleAdminPanel() {
+      const admin = document.getElementById('admin-panel');
+      if (admin.classList.contains('hidden')) {
+        admin.classList.remove('hidden');
+        renderLeadsList();
+        admin.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        admin.classList.add('hidden');
+      }
+    }
+
+    // SWITCH ADMIN TABS
+    function switchAdminTab(tabName) {
+      const tabs = ['leads', 'toolkit', 'guide'];
+      tabs.forEach(t => {
+        document.getElementById(`tab-content-${t}`).classList.add('hidden');
+        document.getElementById(`tab-${t}-btn`).className = "px-4 py-2 border-b-2 border-transparent text-xs font-semibold text-slate-400 hover:text-white";
+      });
+
+      document.getElementById(`tab-content-${tabName}`).classList.remove('hidden');
+      document.getElementById(`tab-${tabName}-btn`).className = "px-4 py-2 border-b-2 border-accent-500 text-xs font-bold text-white";
+    }
+
+    // RENDER LEADS LIST IN DASHBOARD
+    function renderLeadsList() {
+      const container = document.getElementById('leads-container');
+      const activeLeads = getActiveLeadsList();
+
+      // Update counters in dashboard
+      document.getElementById('stat-leads').innerText = activeLeads.length;
+      document.getElementById('stat-alltag').innerText = activeLeads.filter(l => l.type.includes("Alltags-Stratege") || l.type.includes("Alltags-Sicherer")).length;
+      document.getElementById('stat-income').innerText = activeLeads.filter(l => l.type.includes("Zukunfts-Sicherer") || l.type.includes("Finanz-Stratege")).length;
+      document.getElementById('stat-travel').innerText = activeLeads.filter(l => l.type.includes("Weltenbummler") || l.type.includes("Zukunfts-Pionier")).length;
+
+      if (activeLeads.length === 0) {
+        document.getElementById('no-leads-placeholder').classList.remove('hidden');
+        container.innerHTML = '';
+        return;
+      }
+
+      document.getElementById('no-leads-placeholder').classList.add('hidden');
+
+      let html = '';
+      activeLeads.forEach(lead => {
+        const isSampleBadge = lead.isSample ? `
+          <span class="inline-flex px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-[8px] font-extrabold text-amber-500 uppercase tracking-widest">
+            Beispiel-Demo
+          </span>` : `
+          <span class="inline-flex px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-[8px] font-extrabold text-emerald-500 uppercase tracking-widest">
+            Echter Lead
+          </span>`;
+
+        html += `
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-white/5 space-y-3">
+            <div class="flex items-start justify-between">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <h5 class="text-sm font-bold text-white">${lead.name}</h5>
+                  ${isSampleBadge}
+                </div>
+                <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-400">
+                  <span class="flex items-center gap-1"><i class="fa-solid fa-envelope text-brand-500"></i> ${lead.email}</span>
+                  ${lead.phone ? `<span class="flex items-center gap-1"><i class="fa-solid fa-phone text-emerald-500"></i> ${lead.phone}</span>` : ''}
+                  ${lead.instagram ? `<span class="flex items-center gap-1"><i class="fa-brands fa-instagram text-pink-500"></i> @${lead.instagram}</span>` : ''}
+                </div>
+              </div>
+              <span class="text-[9px] text-slate-500 font-medium">${lead.timestamp}</span>
+            </div>
+
+            <!-- Lead Target Details -->
+            <div class="grid grid-cols-2 gap-2 bg-white/5 p-2 rounded-lg border border-white/5 text-[10px]">
+              <div>
+                <span class="text-slate-500 block uppercase tracking-wider">Errechneter Typ</span>
+                <span class="font-bold text-white">${lead.type}</span>
+              </div>
+              <div>
+                <span class="text-slate-500 block uppercase tracking-wider">Gebuchter Termin</span>
+                <span class="font-bold text-emerald-400">${formatDateString(lead.date)} um ${lead.time}</span>
+              </div>
+            </div>
+
+            <!-- Survey details collapse toggle -->
+            <details class="text-[10px] text-slate-400 group">
+              <summary class="cursor-pointer text-[9px] font-bold text-slate-500 hover:text-white uppercase tracking-widest flex items-center gap-1">
+                <span>Detaillierte Antworten einsehen</span>
+                <i class="fa-solid fa-chevron-down text-[8px] transition-transform group-open:rotate-180"></i>
+              </summary>
+              <div class="mt-2 space-y-1.5 pl-2 border-l border-white/10 pt-1 text-[9px]">
+                <div><span class="font-bold text-slate-300">Geld vom Staat:</span> ${lead.answers[1] || 'Keine Angabe'}</div>
+                <div><span class="font-bold text-slate-300">Zinsschraube & Anlage:</span> ${lead.answers[2] || 'Keine Angabe'}</div>
+                <div><span class="font-bold text-slate-300">Kfz-Schutz & Unfall:</span> ${lead.answers[3] || 'Keine Angabe'}</div>
+                <div><span class="font-bold text-slate-300">Beruf & Existenz:</span> ${lead.answers[4] || 'Keine Angabe'}</div>
+                <div><span class="font-bold text-slate-300">Eltern-Schutzschild:</span> ${lead.answers[5] || 'Keine Angabe'}</div>
+              </div>
+            </details>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // GENERATE QR CODE DYNAMICALLY
+    function generateQRCode() {
+      const url = document.getElementById('qr-url-input').value;
+      if (!url) return;
+      
+      const img = document.getElementById('qr-image');
+      // Using a fast free QR code API
+      img.src = `about:invalid#zPythonSafez`;
+    }
+
+    // DOWNLOAD LEADS AS CSV
+    function downloadCSV() {
+      const activeLeads = getActiveLeadsList();
+      if (activeLeads.length === 0) return;
+
+      let csv = 'Name,Email,Telefon,Instagram,TerminDatum,TerminUhrzeit,ErgebnisTyp,Zeitstempel\n';
+      activeLeads.forEach(lead => {
+        csv += `"${lead.name}","${lead.email}","${lead.phone || ''}","${lead.instagram || ''}","${lead.date}","${lead.time}","${lead.type}","${lead.timestamp}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      link.setAttribute("href", url);
+      link.setAttribute("download", `levelup_lifecheck_leads_${new Date().toLocaleDateString()}.csv`);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // CLEAR ALL LEADS (Reset back to sample demo)
+    function clearAllLeads() {
+      if (confirm("Möchtest du wirklich alle gesammelten Kontakte löschen? Die Beispieldaten werden wieder geladen.")) {
+        leads = [];
+        try {
+          localStorage.removeItem('levelup_leads');
+        } catch(e) {}
+        renderLeadsList();
+      }
+    }
+
+    // COPY TO CLIPBOARD HELPER
+    function copyToClipboard(button, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const originalHTML = button.innerHTML;
+        button.innerHTML = `<i class="fa-solid fa-check text-emerald-500"></i> Kopiert!`;
+        button.classList.add('text-emerald-500');
+        setTimeout(() => {
+          button.innerHTML = originalHTML;
+          button.classList.remove('text-emerald-500');
+        }, 2000);
+      }).catch(err => {
+        console.error("Kopieren fehlgeschlagen: ", err);
+      });
+    }
+
+    // Set today's date as min for calendar
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('book-date').min = today;
+    document.getElementById('book-date').value = today;
+  </script>
+</body>
+</html>
